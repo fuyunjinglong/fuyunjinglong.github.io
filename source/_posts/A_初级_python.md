@@ -8,7 +8,7 @@ toc: true # 是否启用内容索引
 
 # 黑马python教程
 
-**参考**-77
+**参考**-83
 
 > - [python语法基础](https://www.bilibili.com/video/BV1sHU9BmEne/?cid=34278674060&spm_id_from=333.788.videopod.episodes&vd_source=bd4c7d99d71adf64d6e88c65370e0247&p=4)
 
@@ -219,9 +219,9 @@ else:# 可选
 **四、函数**
 
 ```python
-# 1.定义：先定义再使用，多个返回值是元组类型。良好的函数要有函数说明
+# 1.定义：先定义再使用，多个返回值是元组类型。良好的函数要有函数说明。函数命名下划线拼接。
 num = 0
-def test(a,b):
+def test_name(a,b):
     """
     该函数用于xx
     :param a:入参1
@@ -232,20 +232,20 @@ def test(a,b):
     num =1000
     return a+1,b+1
 # 2.位置参数与关键字参数：如果混用，位置参数在前，关键字参数在后
-def test(a,b):
+def test_name(a,b):
     return a+b
 # 关键字参数采用key-value方式赋值，可以乱序
 test(b=1,a=2)
 # 3.入参默认值：有默认值的参数要放到后面
-def test(a,b=5):
+def test_name(a,b=5):
     return a+b
 # 4.不定长参数：基于位置参数与关键字参数。args是元组类型，kwargs是字典类型
-def test(*args,**kwargs):
+def test_name(*args,**kwargs):
     print(f"{args}-{kwargs}")
     return 1
-test(1, 2, 3,a=1,b=3)
+test_name(1, 2, 3,a=1,b=3)
 # 5.匿名函数,语法是 lambda 参数列表:单行函数体
-test= lambda x,y:x+y
+test_name= lambda x,y:x+y
 print(test(1,2))
 ```
 
@@ -320,9 +320,62 @@ if __name__ == '__main__':
 `import a.utils.my_fun`# a为项目根目录下的目录
 ```
 
-
-
 **六、面向对象基础**
+
+**1.基础**
+
+**属性与方法**
+
+类属性与实例属性
+
+```python
+class UserInfo: # 类名采用大驼峰命名即所有单词首字母大写
+    # pass # 空类-没有任何逻辑
+    # 类属性（所有实例对象共享的）
+    price = 1
+    # 定义初始化类方法，对象创建后自动调用,self是创建出的实例对象
+    def __init__(self, name, age):
+        # 实例属性
+        self.name = name
+        self.age = age
+        self.price = 2
+    # 定义实例方法
+    def set_name_suffix(self, name_suffix):
+        """
+        设置名称后缀
+        :param name:传入名称
+        :return:名称+后缀
+        """
+        self.name =f"{self.name}{name_suffix}"
+    def __str__(self): # 重写了string方法，输出对象时执行
+        return f"{self.name} {self.age}"
+    def __eq__(self, other):# 重写了比较方法，判断等于时执行
+        return self.name == other.name and self.age == other.age
+    def __lt__(self, other):# 重写了小于方法，判断小于时执行
+        return  self.age < other.age
+u1 = UserInfo('lw',16)
+u2 = UserInfo('lw',18)
+print(u1.__dict__) # __dict__是对象中所有属性以字典形式的键值对输出
+print(u1) # 自动执行__str__
+print(u1==u2) # 自动执行__eq__
+print(u1<u2) # 自动执行__lt__
+print(u1.price) # 通过实例对象访问属性，先访问实例属性，如果不存在，则访问类属性
+```
+
+**魔法方法**
+
+无需手动调用，类会在合适的时机自动调用
+
+| 魔法方法                               | 描述                                                         |
+| -------------------------------------- | ------------------------------------------------------------ |
+| `__init__`                             | 初始化方法                                                   |
+| `__str__`                              | 字符串表示的方法                                             |
+| `__eq__`                               | 比较两个对象是否相等(equal)                                  |
+| `__lt__`、`__le__`、`__gt__`、`__ge__` | 支持比较两个对象的大小(小于(less than),小于等于(less than or equal),大于(greater than),大于等于(greater than or equal)) |
+
+
+
+## 详细解读
 
 ## AI应用
 
