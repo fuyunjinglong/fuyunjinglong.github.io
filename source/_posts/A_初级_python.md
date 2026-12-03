@@ -8,7 +8,7 @@ toc: true # 是否启用内容索引
 
 # 黑马python教程
 
-**参考**-83
+**参考**-94
 
 > - [python语法基础](https://www.bilibili.com/video/BV1sHU9BmEne/?cid=34278674060&spm_id_from=333.788.videopod.episodes&vd_source=bd4c7d99d71adf64d6e88c65370e0247&p=4)
 
@@ -234,7 +234,7 @@ def test_name(a,b):
 # 2.位置参数与关键字参数：如果混用，位置参数在前，关键字参数在后
 def test_name(a,b):
     return a+b
-# 关键字参数采用key-value方式赋值，可以乱序
+# 关键字参数采用key-value方式赋值，可以乱序。推荐使用关键字参数
 test(b=1,a=2)
 # 3.入参默认值：有默认值的参数要放到后面
 def test_name(a,b=5):
@@ -373,11 +373,26 @@ print(u1.price) # 通过实例对象访问属性，先访问实例属性，如�
 | `__eq__`                               | 比较两个对象是否相等(equal)                                  |
 | `__lt__`、`__le__`、`__gt__`、`__ge__` | 支持比较两个对象的大小(小于(less than),小于等于(less than or equal),大于(greater than),大于等于(greater than or equal)) |
 
+**2.异常处理**
 
-
-## 详细解读
+```python
+try:
+    print(a)
+except NameError as e: # 先捕获具体的异常
+    print(f"属性 Exception ${e}")
+except Exception as e:# 如果上述异常没捕获，则捕获所有异常
+    print(f"xx Exception ${e}")
+finally:
+    print("最终执行")
+```
 
 ## AI应用
+
+**一、网络基础**
+
+> www.baidu.com 通过DNS（域名解析服务器）返回ip，HTTP协议默认80端口，HTTPS默认443端口。ip+port访问服务器上的指定的服务，一个端口对应一个服务。
+>
+> 本机地址：127.0.0.1
 
 ## 网络爬虫
 
