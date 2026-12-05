@@ -8,7 +8,7 @@ toc: true # 是否启用内容索引
 
 # 黑马python教程
 
-**参考**-94
+**参考**-99
 
 > - [python语法基础](https://www.bilibili.com/video/BV1sHU9BmEne/?cid=34278674060&spm_id_from=333.788.videopod.episodes&vd_source=bd4c7d99d71adf64d6e88c65370e0247&p=4)
 
@@ -28,7 +28,7 @@ toc: true # 是否启用内容索引
 
 ## 核心语法
 
-**一、存储与运算**
+### **存储与运算**
 
 **1.字面量与变量**
 
@@ -82,7 +82,7 @@ a=0.1;b=0.2;c=a+b # 0.30000000000000004
 and or not
 ```
 
-**二、逻辑处理**
+### **逻辑处理**
 
 > - debug调试：F8单步执行
 > - range语句：生成自然数数列，且不包括end本身
@@ -133,7 +133,7 @@ else:# 可选
     print('循环结束')
 ```
 
-**三、数据容器**
+### **数据结构**
 
 > - 列表（list）：重复，有序，可修改 s=['A','B','C','D','E']
 >
@@ -216,7 +216,7 @@ else:# 可选
 >
 >   
 
-**四、函数**
+### **函数**
 
 ```python
 # 1.定义：先定义再使用，多个返回值是元组类型。良好的函数要有函数说明。函数命名下划线拼接。
@@ -249,7 +249,7 @@ test_name= lambda x,y:x+y
 print(test(1,2))
 ```
 
-**五、类型注解**
+### **类型注解**
 
 ```python
 # 1.类型注解：python是动态类型语言，类型注解只是提示。如果不写类型注解，python也会进行类型推断。
@@ -269,7 +269,7 @@ def test(names:list[str])->float:
     return 1.1
 ```
 
-**六、导入模块**
+### **导入模块**
 
 模块名也叫文件名
 
@@ -320,7 +320,7 @@ if __name__ == '__main__':
 `import a.utils.my_fun`# a为项目根目录下的目录
 ```
 
-**六、面向对象基础**
+### **面向对象基础**
 
 **1.基础**
 
@@ -386,13 +386,45 @@ finally:
     print("最终执行")
 ```
 
+### pip
+
+一、标准库
+
+> - 内置标准库：time,math,random,csv,re,gzip，socket
+> - 第三方标准库：PyPI仓库，读pepi。是官方和社区共同维护的仓库。有openai,requests,numpy,scipy,flask,matplotlib,pandas,streamlit,fastapi,pylab,lxml
+
+二、第三方标准库安装
+
+> - 安装：pip install openai
+> - 常用命令：pip -V,pip list,pip show openai
+
 ## AI应用
 
-**一、网络基础**
+**一、HelloWorld**
 
-> www.baidu.com 通过DNS（域名解析服务器）返回ip，HTTP协议默认80端口，HTTPS默认443端口。ip+port访问服务器上的指定的服务，一个端口对应一个服务。
->
-> 本机地址：127.0.0.1
+```python
+import os
+from openai import OpenAI
+
+# windows电脑中新建环境变量，名称DEEPSEEK_API_KEY，值是key。配置后，要重启pycharm才能读到最新配置。
+client = OpenAI(
+    api_key=os.environ.get('DEEPSEEK_API_KEY'),
+    base_url="https://api.deepseek.com",
+)
+
+response = client.chat.completions.create(
+    model="deepseek-flash",
+    messages=[
+        {"role": "system", "content": "你是我的个人全栈助手"},
+        {"role": "user", "content": "你是谁"},
+    ],
+    stream=False,
+    reasoning_effort="high",
+    extra_body={"thinking": {"type": "enabled"}},
+)
+
+print(response.choices[0].message.content)
+```
 
 ## 网络爬虫
 

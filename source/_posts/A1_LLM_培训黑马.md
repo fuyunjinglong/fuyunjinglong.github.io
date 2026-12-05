@@ -422,28 +422,29 @@ iHRM是一款基于SaaS平台的人力资源管理平台，企业通过该平台
 > - GPT：Gernerative(生成式) Pre-trained(预训练) Transformer(架构)
 > - 大模型应用：基于大模型的推理分析，结合传统编程实现的应用开发。
 
-> 大模型服务
->
-> - 云平台
->   - [阿里百炼-阿里巴巴](https://bailian.console.aliyun.com)
->   - [腾讯TI平台-腾讯](https://cloud.tencent.com/product/ti)
->   - [千帆平台-百度](https://console.bce.baidu.com/qianfan/overview)
+大模型调用方案
+
+> - 本地调用：Ollama本地部署qwen3.5:4b
+>   - ollama+Cherry Studio
+>     - 安装配置：下载OllamaSetup.exe，执行：OllamaSetup.exe /DIR=D:\profilegram\ollama。打开ollama的setting，更改model位置为D盘
+>     - 常用命令：Ollama lists，Ollama pull qwen3.5:4b，Ollama  run qwen3.5:4b，/bye
+> - 云服务调用：聚合平台，融合了多家模型API
+>   - [阿里百炼](https://bailian.console.aliyun.com/cn-beijing/costing-balance/quota-managements)
+>   - [百度千帆](https://console.bce.baidu.com/qianfan/overview)
+>   - [火山引擎](https://www.volcengine.com/product/ark)
+>   - [腾讯TI](https://cloud.tencent.com/product/ti)
 >   - [SiliconCloud-硅基流动](https://siliconflow.cn/zh-cn/siliconcloud)
->   - [火山方舟-火山引擎-字节跳动](https://www.volcengine.com/product/ark)
+> - 官方调用：大模型公司提供API服务
 >   - [深度求索-deepseek](https://platform.deepseek.com/)
 >   - [月之暗面-kimi](https://www.moonshot.cn/)
 >   - [智谱-glm](https://open.bigmodel.cn/)
-> - 私有化部署：ollama+Cherry Studio
->   - 安装：先手动下载OllamaSetup.exe到本地，然后在OllamaSetup.exe文件夹打开cmd,执行命令：OllamaSetup.exe /DIR=D:\profilegram\ollama
->   - 配置：打开ollama的setting，更改model位置为D盘
->   - 拉取模型：ollama pull qwen3.5:4b
->   - 
 
-> 大模型API服务
->
-> - 免费的：[阿里云百练](https://bailian.console.aliyun.com/cn-beijing/costing-balance/quota-managements)
-> - 收费的：deepseek API
-> - [在线hoppscotch](https://hoppscotch.io/)测试curl api。
+调用API工具
+
+> - 本地-APIFox
+> - [在线-hoppscotch](https://hoppscotch.io/)
+
+
 
 
 
