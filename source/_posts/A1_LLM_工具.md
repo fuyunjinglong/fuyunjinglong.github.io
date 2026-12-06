@@ -1,5 +1,5 @@
 ---
-title: AI工具导航
+title: 工具
 date: 2001-02-01 06:33:16
 categories:
 - A1_LLM
@@ -15,17 +15,93 @@ toc: true # 是否启用内容索引
 
 ```
 
-# 个人AI工具
+# 工具
 
-## 视频提取文字总结
+## Agent CL
 
-| 类别     | 工具             | 适用场景            | 字幕支持                                    | 总结功能 | 备注提示词                                             | 费用情况                                                     |
-| -------- | ---------------- | ------------------- | ------------------------------------------- | -------- | ------------------------------------------------------ | ------------------------------------------------------------ |
-| 在线链接 | 豆包 / Kimi      | 国内视频            | 豆包：无字幕 Kimi：有字幕                   | ✅        | “请提取这个视频的文字内容并做详细总结”                 | 免费                                                         |
-| 在线链接 | NotebookLM       | YouTube             | 仅读取视频自带或 YouTube 自动生成的 CC 字幕 | ✅        | —                                                      | 免费（有使用额度限制）                                       |
-| 本地视频 | 通义听悟         | 本地视频            | 无字幕                                      | ✅        | —                                                      | 新用户90天免费试用；试用后按小时计费（转写约0.6元/小时，AI总结功能另计费） |
-| 本地视频 | jianchang512/stt | 本地视频            | 无字幕                                      | ❌        | “请去除时间戳和口水话，整理成结构化笔记并提炼核心观点” | 开源免费                                                     |
-| 两者皆可 | FVideoCaptioner  | 在线链接 + 本地视频 | 无字幕                                      | ❌        | 更强（功能更强）                                       | 开源免费；高级AI优化功能需自配 LLM API Key（费用取决于API提供商） |
+**qwen code cli**
+
+1.安装命令：irm https://qwen-code.oss-accelerate.aliyuncs.com/install.ps1 | iex
+
+2.配置
+
+C:\Users\lw\.qwen\settings.json
+
+```json
+{
+  "$version": 4,
+  "env": {
+    "BAILIAN_API_KEY": "sk-百练key",
+    "OLLAMA_API_KEY": "ollama"
+  },
+  "modelProviders": {
+    "openai": [
+      {
+        "id": "qwen4-max",
+        "name": "百炼 qwen3.8-max (免费额度)",
+        "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "envKey": "BAILIAN_API_KEY"
+      },
+      {
+        "id": "qwen3.5:4b",
+        "name": "Qwen3.5 4B (Ollama 本地)",
+        "baseUrl": "http://127.0.0.1:11434/v1",
+        "envKey": "OLLAMA_API_KEY",
+        "generationConfig": {
+          "timeout": 300000,
+          "contextWindowSize": 32768,
+		   "extraBody": {
+			  "think": false,
+			  "num_predict": 2048
+			}
+        }
+      }
+    ]
+  },
+  "security": {
+    "auth": {
+      "selectedType": "openai"
+    },
+    "folderTrust": {
+      "enabled": true
+    }
+  },
+  "tools": {
+    "autoAccept": true,
+    "core": [
+      "run_shell_command",
+      "write_file",
+      "edit_file",
+      "replace",
+      "read_file",
+      "read_many_files",
+      "glob",
+      "search_file_content"
+    ]
+  },
+  "model": {
+    "name": "qwen4-max",
+    "baseUrl": "http://127.0.0.1:11434/v1"
+  },
+  "ui": {
+    "autoModeAcknowledged": true
+  }
+}
+```
+
+
+
+## 提取视频文字
+
+| 类别     | 工具             | 适用场景            | 字幕支持                                                     | 总结功能 | 备注提示词                                             | 费用情况                                                     |
+| -------- | ---------------- | ------------------- | ------------------------------------------------------------ | -------- | ------------------------------------------------------ | ------------------------------------------------------------ |
+| 在线链接 | GLM              | 全部                | bili：油猴-视频字幕提取器 Pro<br />抖音：平台内置AI抖音<br />YouTube：google插件-字幕和转录提取器 | ✅        | 拿到视频文字，请提取这个视频的文字内容并做详细总结     | 免费                                                         |
+| 在线链接 | NotebookLM       | YouTube             | 仅读取视频自带或 YouTube 自动生成的 CC 字幕                  | ✅        | —                                                      | 免费（有使用额度限制）                                       |
+| 本地视频 | 通义听悟         | 本地视频            | 无字幕                                                       | ✅        | —                                                      | 新用户90天免费试用；试用后按小时计费（转写约0.6元/小时，AI总结功能另计费） |
+| 本地视频 | jianchang512/stt | 本地视频            | 无字幕                                                       | ❌        | “请去除时间戳和口水话，整理成结构化笔记并提炼核心观点” | 开源免费                                                     |
+| 两者皆可 | FVideoCaptioner  | 在线链接 + 本地视频 | 无字幕                                                       | ❌        | 更强（功能更强）                                       | 开源免费；高级AI优化功能需自配 LLM API Key（费用取决于API提供商） |
+
+
 
 # 赞助商
 
