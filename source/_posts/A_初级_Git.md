@@ -12,6 +12,35 @@ toc: true # 是否启用内容索引
 >
 >   [Github入门教程](https://www.w3cschool.cn/githubcn/)
 
+# github项目
+
+## 项目发现-解析-访问
+
+**发现**
+
+> - [Hello-AI](https://hello-ai.anzz.site/explore/)：AI 自动维护的 AI 类开源项目导航，收录 2.6 万+ 项目，每个都有 AI 提炼的**摘要和应用场景**，自动剔除僵尸项目
+> - [HelloGitHub](https://hellogithub.com)：中文月刊推荐，每期精选有趣入门项目，有简介和讲解，适合国内用户
+> - [GitHub Trending](https://github.com/trending)：GitHub 官方热门榜，按日/周/月看趋势，可切换编程语言
+> - Awesome 系列合集：GitHub 搜 `awesome-python` 等
+> - [Gitee GVP](https://gitee.com/gvp)：Gitee 最有价值开源项目榜，国内项目为主，访问快
+
+**解析**
+
+> - [DeepWiki](https://deepwiki.com)：AI 生成项目 Wiki：架构图、模块说明、流程图，可中文提问（国内可能打不开）
+> - [GitIngest](https://gitingest.com)：把仓库转成文本摘要，喂给 AI 分析；技巧：链接中 `github.com` 换成 `gitingest.com`
+> - 国内 AI（Kimi/豆包/DeepSeek）：把仓库链接直接发给 AI，让它通俗解析，国内直连最稳
+> - [Grok-Wiki](https://grok-wiki.com)（DeepWiki 开源版）：DeepWiki 打不开时的替代，功能类似
+
+**访问**
+
+> - [Gitee](https://gitee.com/explore)：把 GitHub 仓库导入 Gitee，国内飞快，适合长期关注
+
+**三者聚合平台**
+
+> - [Zread(推荐)](https://zread.ai)：把仓库地址里的 `github.com` 换成 `zread.ai` 就能看解析
+> - [HotRepo](https://hotrepo.ai/zh)：每天更新 GitHub Trending 榜单，每个项目都配 AI 中文解读，还能看 Star 增长趋势和历史上榜记录
+> - [GitHub AI Trending](https://report.wenspock.site)：自动生成日报 / 周报 / 月报，统计上榜项目、新增 Star 数、AI 项目占比
+
 # 初级
 
 ## Husky+lint-staged
