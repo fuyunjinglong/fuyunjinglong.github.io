@@ -8,7 +8,7 @@ toc: true # 是否启用内容索引
 
 # 黑马python教程
 
-**参考**-99
+**参考**-104
 
 > - [python语法基础](https://www.bilibili.com/video/BV1sHU9BmEne/?cid=34278674060&spm_id_from=333.788.videopod.episodes&vd_source=bd4c7d99d71adf64d6e88c65370e0247&p=4)
 
@@ -400,7 +400,7 @@ finally:
 
 ## AI应用
 
-**一、HelloWorld**
+**一、HelloWorld**调用大模型
 
 ```python
 import os
@@ -424,6 +424,56 @@ response = client.chat.completions.create(
 )
 
 print(response.choices[0].message.content)
+```
+
+**二、Streamlit（制作web）**
+
+[Streamlit官网](https://docs.streamlit.io/get-started/installation)
+
+```python
+import streamlit as st # pip install streamlit
+# 启动界面：streamlit run xx.py
+
+# 页面布局
+st.set_page_config(
+    page_title="书签名称",
+    page_icon="🧊",
+    layout="wide",# 内容拉伸、居中
+    initial_sidebar_state="expanded",# 侧边栏状态
+    menu_items={
+        'Get Help': 'http://cn.bing.com/',
+        'Report a bug': "http://cn.bing.com/",
+        'About': "# 测试!"
+    }
+)
+
+# 大标题
+st.title("测试title")
+st.header("测试header")
+st.subheader("测试subheader")
+# 段落文字
+st.write("今天进入冬天")
+st.write("瑟瑟发抖")
+# 图片
+st.image("./assets/maoyeye.jpg")
+# 音频
+# st.audio()
+# 视频
+# st.video()
+# logo
+# st.logo("./assets/maoyeye.jpg")
+# 表格数据
+student_data = {
+    "姓名":["张三","李四"],
+    "年龄":[18,28]
+}
+st.table(student_data)
+# 输入框
+name = st.text_input("请输入")
+st.write(f"你的姓名是：{name}")
+# 单选
+sex = st.radio("请输入性别",["男","女"])
+st.write(f"你的性别是：{sex}")
 ```
 
 ## 网络爬虫
