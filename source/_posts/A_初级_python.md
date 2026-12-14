@@ -8,7 +8,7 @@ toc: true # 是否启用内容索引
 
 # 黑马python教程
 
-**参考**-104
+**参考**-107
 
 > - [python语法基础](https://www.bilibili.com/video/BV1sHU9BmEne/?cid=34278674060&spm_id_from=333.788.videopod.episodes&vd_source=bd4c7d99d71adf64d6e88c65370e0247&p=4)
 
@@ -406,7 +406,7 @@ finally:
 import os
 from openai import OpenAI
 
-# windows电脑中新建环境变量，名称DEEPSEEK_API_KEY，值是key。配置后，要重启pycharm才能读到最新配置。
+# windows电脑中新建环境变量，名称DEEPSEEK_API_KEY，值是key。配置后，一定一定一定重启pycharm才能读到最新配置。
 client = OpenAI(
     api_key=os.environ.get('DEEPSEEK_API_KEY'),
     base_url="https://api.deepseek.com",
