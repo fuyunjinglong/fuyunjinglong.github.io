@@ -9,6 +9,7 @@ toc: true # 是否启用内容索引
 **参考**
 
 > - [黑马程序员大模型](https://www.bilibili.com/read/readlist/rl997851?spm_id_from=333.1369.opus.module_collection.click)
+> - [博学谷](https://www.boxuegu.com/)
 
 # 大纲-大模型开发
 
