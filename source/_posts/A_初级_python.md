@@ -8,7 +8,7 @@ toc: true # 是否启用内容索引
 
 # 黑马python教程
 
-**参考**-120
+**参考**-124
 
 > - [python语法基础](https://www.bilibili.com/video/BV1sHU9BmEne/?cid=34278674060&spm_id_from=333.788.videopod.episodes&vd_source=bd4c7d99d71adf64d6e88c65370e0247&p=4)
 
@@ -2861,6 +2861,27 @@ if prompt:
 ```
 
 ## 网络爬虫
+
+### robots协议
+
+**定义**
+
+> 告知搜索引擎等爬虫**哪些内容允许抓取、哪些不允许**。访问后缀robots.txt：https://www.baidu.com/robots.txt
+
+```
+User-agent: *          # 适用所有爬虫（* 为通配符）
+Disallow: /private/    # 禁止抓取 /private/ 目录
+Allow: /private/open/  # 但允许抓取其下的 open 子目录
+Crawl-delay: 5         # 两次抓取间隔至少 5 秒（部分引擎支持）
+Sitemap: https://www.example.com/sitemap.xml # 告诉爬虫有相关相关网站可以爬取
+
+User-agent: Googlebot  # 单独针对 Google 爬虫的规则
+Disallow: /tmp/
+```
+
+
+
+
 
 ## 数据分析
 
